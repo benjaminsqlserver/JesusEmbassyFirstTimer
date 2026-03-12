@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RCCG Parish — First Timer's Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --gold-dark: #a07830;
+            --deep: #0a1628;
+            --deep2: #122040;
+            --mid: #1e3460;
+            --surface: #162850;
+            --text: #f0e8d8;
+            --muted: #a8b8d0;
+            --error: #e87070;
+            --success: #5ec47e;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--deep);
+            color: var(--text);
+            min-height: 100vh;
+            background-image: radial-gradient(ellipse at 20% 10%, rgba(201,168,76,0.08) 0%, transparent 50%),
+                              radial-gradient(ellipse at 80% 90%, rgba(30,52,96,0.6) 0%, transparent 50%);
+        }
+
+        /* ── Header ── */
+        .header {
+            text-align: center;
+            padding: 48px 24px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(201,168,76,0.06) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .rccg-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 0 14px rgba(201,168,76,0.4));
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 8px rgba(201,168,76,0.4)); }
+            to   { filter: drop-shadow(0 0 20px rgba(201,168,76,0.8)); }
+        }
+
+        .parish-name {
+            display: block;
+            font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+            font-weight: 400;
+            color: var(--gold-light);
+            letter-spacing: 0.06em;
+            margin-top: 4px;
+        }
+
+        .header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.05em;
+            line-height: 1.25;
+        }
+
+        .header .subtitle {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 8px;
+            font-weight: 300;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 16px auto 0;
+        }
+
+        /* ── Card ── */
+        .card {
+            max-width: 680px;
+            margin: 0 auto 48px;
+            padding: 0 16px;
+        }
+
+        .section-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin: 32px 0 16px;
+            padding-left: 12px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-grid .full {
+            grid-column: 1 / -1;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        label .req {
+            color: var(--gold);
+            margin-left: 3px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: var(--surface);
+            border: 1.5px solid rgba(201,168,76,0.25);
+            border-radius: 8px;
+            padding: 12px 14px;
+            color: var(--text);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--mid);
+            box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(168,184,208,0.5);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Custom select arrow */
+        .select-wrap {
+            position: relative;
+        }
+
+        .select-wrap::after {
+            content: '▾';
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            pointer-events: none;
+            font-size: 1rem;
+        }
+
+        select {
+            padding-right: 36px;
+            cursor: pointer;
+        }
+
+        select option {
+            background: var(--deep2);
+            color: var(--text);
+        }
+
+        /* Radio group */
+        .radio-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 90px;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 14px;
+            background: var(--surface);
+            border: 1.5px solid rgba(201,168,76,0.25);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            text-transform: none;
+            letter-spacing: 0;
+            font-weight: 400;
+            transition: all 0.2s;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            background: rgba(201,168,76,0.18);
+            border-color: var(--gold);
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        .radio-option label:hover {
+            border-color: rgba(201,168,76,0.5);
+            background: var(--mid);
+        }
+
+        /* Checkboxes (service likes) */
+        .check-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+        }
+
+        .check-option input[type="checkbox"] {
+            display: none;
+        }
+
+        .check-option label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            background: var(--surface);
+            border: 1.5px solid rgba(201,168,76,0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            text-transform: none;
+            letter-spacing: 0;
+            font-weight: 400;
+            transition: all 0.2s;
+        }
+
+        .check-option label::before {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(201,168,76,0.4);
+            border-radius: 4px;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .check-option input[type="checkbox"]:checked + label {
+            background: rgba(201,168,76,0.18);
+            border-color: var(--gold);
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        .check-option input[type="checkbox"]:checked + label::before {
+            background: var(--gold);
+            border-color: var(--gold);
+            content: '✓';
+            color: var(--deep);
+            font-size: 0.7rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Others inline row */
+        .others-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .others-row .check-option {
+            flex-shrink: 0;
+        }
+
+        .others-row input[type="text"] {
+            flex: 1;
+        }
+
+        /* Submit */
+        .submit-wrap {
+            margin-top: 36px;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--deep);
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            padding: 16px 48px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+            box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(201,168,76,0.45);
+        }
+
+        .btn-submit:active { transform: translateY(0); }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Toast */
+        .toast {
+            display: none;
+            margin: 16px auto 0;
+            max-width: 480px;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .toast.success {
+            background: rgba(94,196,126,0.15);
+            border: 1px solid var(--success);
+            color: var(--success);
+            display: block;
+        }
+
+        .toast.error {
+            background: rgba(232,112,112,0.15);
+            border: 1px solid var(--error);
+            color: var(--error);
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--muted);
+            padding: 24px 16px 40px;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid .full {
+                grid-column: 1;
+            }
+
+            .btn-submit {
+                max-width: 100%;
+            }
+
+            .others-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="https://www.rccg.org/wp-content/uploads/2020/11/rccg-for-web.png" alt="RCCG Logo" class="rccg-logo" />
+        <h1>The Redeemed Christian Church Of God<br /><span class="parish-name">Jesus Embassy, Lagos Province 36</span></h1>
+        <p class="subtitle">First Timer's Form &mdash; Welcome! We are glad you worshipped with us</p>
+        <div class="divider"></div>
+    </div>
+
+    <div class="card">
+        <form id="firstTimerForm" novalidate>
+
+            <!-- Visit Details -->
+            <p class="section-label">Visit Details</p>
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="visitDate">Date of Visit <span class="req">*</span></label>
+                    <input type="date" id="visitDate" name="visitDate" required />
+                </div>
+
+                <div class="field">
+                    <label>Gender <span class="req">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="male" name="gender" value="Male" required />
+                            <label for="male">♂ Male</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="female" name="gender" value="Female" />
+                            <label for="female">♀ Female</label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Personal Information -->
+            <p class="section-label">Personal Information</p>
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="surname">Surname <span class="req">*</span></label>
+                    <input type="text" id="surname" name="surname" placeholder="e.g. Adeyemi" required />
+                </div>
+
+                <div class="field">
+                    <label for="otherNames">Other Names <span class="req">*</span></label>
+                    <input type="text" id="otherNames" name="otherNames" placeholder="e.g. Emmanuel Chukwu" required />
+                </div>
+
+                <div class="field">
+                    <label for="maritalStatus">Marital Status <span class="req">*</span></label>
+                    <div class="select-wrap">
+                        <select id="maritalStatus" name="maritalStatus" required>
+                            <option value="" disabled selected>— Select —</option>
+                            <option value="Single">Single</option>
+                            <option value="Married">Married</option>
+                            <option value="Widow">Widow</option>
+                            <option value="Widower">Widower</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="occupation">Occupation <span class="req">*</span></label>
+                    <input type="text" id="occupation" name="occupation" placeholder="e.g. Engineer, Teacher" required />
+                </div>
+
+            </div>
+
+            <!-- Contact Information -->
+            <p class="section-label">Contact Information</p>
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="telephone">Telephone <span class="req">*</span></label>
+                    <input type="tel" id="telephone" name="telephone" placeholder="+234 XXX XXX XXXX" required />
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" />
+                </div>
+
+            </div>
+
+            <!-- Address Details -->
+            <p class="section-label">Address Details</p>
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label for="homeAddress">Home Address <span class="req">*</span></label>
+                    <input type="text" id="homeAddress" name="homeAddress" placeholder="House No., Street, Area" required />
+                </div>
+
+                <div class="field">
+                    <label for="nearestBusStop">Nearest Bus Stop <span class="req">*</span></label>
+                    <input type="text" id="nearestBusStop" name="nearestBusStop" placeholder="e.g. Iyana Ipaja Bus Stop" required />
+                </div>
+
+                <div class="field">
+                    <label for="timeAvailable">Time Available at Home</label>
+                    <input type="text" id="timeAvailable" name="timeAvailable" placeholder="e.g. Evenings after 6pm" />
+                </div>
+
+                <div class="field full">
+                    <label for="officeAddress">Office / Work Address</label>
+                    <input type="text" id="officeAddress" name="officeAddress" placeholder="Office / Business address (optional)" />
+                </div>
+
+            </div>
+
+            <!-- Membership Intention -->
+            <p class="section-label">Membership Intention</p>
+            <div class="form-grid">
+                <div class="field full">
+                    <label>I Would Like To <span class="req">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="beMember" name="intention" value="I wish to be a Member" required />
+                            <label for="beMember">🙋 Be a Member</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="justVisiting" name="intention" value="Just Visiting" />
+                            <label for="justVisiting">👋 Just Visiting</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Feedback -->
+            <p class="section-label">Service Feedback</p>
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label>What Did You Like About the Service?</label>
+                    <div class="check-grid" style="margin-bottom:10px;">
+                        <div class="check-option">
+                            <input type="checkbox" id="likeWorship" name="serviceLike" value="Worship" />
+                            <label for="likeWorship">🎵 Worship</label>
+                        </div>
+                        <div class="check-option">
+                            <input type="checkbox" id="likeWord" name="serviceLike" value="Word" />
+                            <label for="likeWord">📖 Word</label>
+                        </div>
+                        <div class="check-option">
+                            <input type="checkbox" id="likePrayers" name="serviceLike" value="Prayers" />
+                            <label for="likePrayers">🙏 Prayers</label>
+                        </div>
+                    </div>
+                    <div class="others-row">
+                        <div class="check-option">
+                            <input type="checkbox" id="likeOthers" name="serviceLike" value="Others" />
+                            <label for="likeOthers">✨ Others</label>
+                        </div>
+                        <input type="text" id="othersText" name="othersText" placeholder="Please specify…" style="flex:1;" />
+                    </div>
+                </div>
+
+                <div class="field full">
+                    <label for="prayerRequest">Prayer Request</label>
+                    <textarea id="prayerRequest" name="prayerRequest" placeholder="Share your prayer request here — our prayer team will intercede on your behalf…"></textarea>
+                </div>
+
+            </div>
+
+            <!-- Submit -->
+            <div class="submit-wrap">
+                <button type="submit" class="btn-submit" id="submitBtn">Submit Form</button>
+                <div id="toast" class="toast"></div>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="footer">
+        The Redeemed Christian Church Of God, Jesus Embassy, LP 36 &mdash; First Timer's Data Collection &bull; All information is kept confidential.
+    </div>
+
+    <script>
+        /* ── "Others" checkbox enables/disables text box ── */
+        const likeOthers = document.getElementById('likeOthers');
+        const othersText = document.getElementById('othersText');
+
+        likeOthers.addEventListener('change', () => {
+            othersText.disabled = !likeOthers.checked;
+            if (!likeOthers.checked) othersText.value = '';
+        });
+        othersText.disabled = true; // disabled by default
+
+        /* ── Form Submission ── */
+        const form       = document.getElementById('firstTimerForm');
+        const toast      = document.getElementById('toast');
+        const submitBtn  = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            toast.className = 'toast';
+            toast.textContent = '';
+
+            /* Basic text/select validation */
+            const requiredFields = form.querySelectorAll('input[required]:not([type="radio"]), select[required]');
+            let valid = true;
+
+            requiredFields.forEach(f => {
+                f.style.borderColor = '';
+                if (!f.value.trim()) {
+                    f.style.borderColor = 'var(--error)';
+                    valid = false;
+                }
+            });
+
+            /* Gender check */
+            const genderVal = form.querySelector('input[name="gender"]:checked');
+            if (!genderVal) {
+                valid = false;
+                document.querySelectorAll('#male + label, #female + label')
+                    .forEach(l => l.style.borderColor = 'var(--error)');
+            }
+
+            /* Intention check */
+            const intentionVal = form.querySelector('input[name="intention"]:checked');
+            if (!intentionVal) {
+                valid = false;
+                document.querySelectorAll('#beMember + label, #justVisiting + label')
+                    .forEach(l => l.style.borderColor = 'var(--error)');
+            }
+
+            /* Marital status check */
+            const maritalEl = document.getElementById('maritalStatus');
+            if (!maritalEl.value) {
+                maritalEl.style.borderColor = 'var(--error)';
+                valid = false;
+            }
+
+            /* Others text required if Others checked */
+            if (likeOthers.checked && !othersText.value.trim()) {
+                othersText.style.borderColor = 'var(--error)';
+                valid = false;
+            }
+
+            if (!valid) {
+                showToast('Please fill in all required fields highlighted in red.', 'error');
+                return;
+            }
+
+            /* Collect data */
+            const serviceLikes = [...document.querySelectorAll('input[name="serviceLike"]:checked')]
+                .map(c => c.value === 'Others' ? `Others: ${othersText.value.trim()}` : c.value);
+
+            const data = {
+                visitDate:       document.getElementById('visitDate').value,
+                surname:         document.getElementById('surname').value.trim(),
+                otherNames:      document.getElementById('otherNames').value.trim(),
+                maritalStatus:   maritalEl.value,
+                gender:          genderVal.value,
+                occupation:      document.getElementById('occupation').value.trim(),
+                homeAddress:     document.getElementById('homeAddress').value.trim(),
+                nearestBusStop:  document.getElementById('nearestBusStop').value.trim(),
+                timeAvailable:   document.getElementById('timeAvailable').value.trim(),
+                telephone:       document.getElementById('telephone').value.trim(),
+                officeAddress:   document.getElementById('officeAddress').value.trim(),
+                email:           document.getElementById('email').value.trim(),
+                intention:       intentionVal.value,
+                serviceLikes:    serviceLikes.join(', ') || 'None selected',
+                prayerRequest:   document.getElementById('prayerRequest').value.trim(),
+                submittedAt:     new Date().toLocaleString('en-NG', { timeZone: 'Africa/Lagos' })
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting…';
+
+            try {
+                /*
+                 * ────────────────────────────────────────────────────────────────
+                 * REPLACE the URL below with your Google Apps Script Web App URL
+                 * ────────────────────────────────────────────────────────────────
+                 */
+                const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxlPWVL1-zbwJM1iHkj_3cLTT7DKHc4uKo35-ABtpMMKrJMKLxcDz7OEMU7Ux9UuDBItA/exec';
+
+                if (ENDPOINT === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+                    /* Demo mode */
+                    console.table(data);
+                    await new Promise(r => setTimeout(r, 800));
+                    showToast('✅  Demo mode: Data logged to console. Connect a backend to save responses.', 'success');
+                    form.reset();
+                    othersText.disabled = true;
+                } else {
+                    await fetch(ENDPOINT, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    showToast('✅  Thank you for visiting! Your information has been submitted. God bless you! 🙏', 'success');
+                    form.reset();
+                    othersText.disabled = true;
+                }
+            } catch (err) {
+                showToast('❌  Submission failed. Please check your connection and try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Form';
+            }
+        });
+
+        function showToast(msg, type) {
+            toast.textContent = msg;
+            toast.className = 'toast ' + type;
+            toast.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
